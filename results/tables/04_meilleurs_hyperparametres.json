@@ -1,0 +1,23 @@
+{
+  "lr": {
+    "clf__C": 63.512210106407046
+  },
+  "dt": {
+    "clf__min_samples_leaf": 1,
+    "clf__max_depth": 30,
+    "clf__criterion": "gini"
+  },
+  "rf": {
+    "clf__n_estimators": 200,
+    "clf__min_samples_leaf": 1,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 20
+  },
+  "gb": {
+    "clf__estimator__colsample_bytree": 0.6,
+    "clf__estimator__learning_rate": 0.18778644552862608,
+    "clf__estimator__max_depth": 8,
+    "clf__estimator__n_estimators": 150,
+    "clf__estimator__subsample": 1.0
+  }
+}

@@ -1,0 +1,7 @@
+,BENIGN (médiane),Bot manqués,Bot détectés
+Destination Port,80.0,29834.0,8080.0
+Init_Win_bytes_backward,-1.0,256.0,237.0
+Packet Length Mean,60.6,6.0,6.0
+Bwd Packet Length Max,90.0,6.0,6.0
+Total Length of Fwd Packets,68.0,6.0,6.0
+Packet Length Variance,901.3333,0.0,10.285714

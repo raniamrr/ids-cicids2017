@@ -1,0 +1,11 @@
+,classe_réelle,classe_prédite,nb
+3,BENIGN,WebAttack,169
+4,BENIGN,Bot,67
+1,BENIGN,PortScan,43
+0,BENIGN,DoS_DDoS,42
+9,Bot,BENIGN,4
+2,BENIGN,BruteForce,2
+5,DoS_DDoS,BENIGN,2
+6,DoS_DDoS,PortScan,2
+7,WebAttack,BENIGN,2
+8,WebAttack,DoS_DDoS,2

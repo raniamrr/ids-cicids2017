@@ -20,6 +20,7 @@ Les notebooks sont dans `notebooks/` et s'ouvrent depuis l'interface Jupyter.
    <https://www.unb.ca/cic/datasets/ids-2017.html>
 2. Décompresser les 8 fichiers `.csv` dans `data/raw/` (ou pointer un autre dossier avec `CICIDS_DIR`).
 3. Vérifier les fichiers : `python tools/check_dataset.py` (attendu : 8 fichiers).
+Version utilisée : MachineLearningCVE (8 fichiers CSV, 79 colonnes dont Label, sans IP ni horodatage).
 
 ## 3. Exécution
 Les notebooks s'exécutent **dans l'ordre** (chacun lit la sortie du précédent) :

@@ -79,8 +79,8 @@ Les tableaux bruts et les figures générés par les notebooks sont dans `result
 - CIC-IDS2017 : trafic de laboratoire sur 5 jours, attaques scriptées, erreurs d'étiquetage et défauts de
   CICFlowMeter documentés (Engelen et al. 2021 ; Lanvin et al. 2022).
 - Le split « chronologique » utilise l'ordre des lignes du CSV (approximation du temps).
-- Heartbleed (11 flux) et Infiltration (36 flux) sur le dataset complet : retirés, trop peu d'exemples.
-- Travail sur un échantillon de 30 % des flux (SUBSAMPLE_FRAC=0.3) à cause de la RAM disponible ; les chiffres du rapport portent sur cet échantillon.
+- Heartbleed (4 flux) et Infiltration (8 flux) dans l'échantillon à 30 % (11 et 36 sur le dataset complet) : retirés, trop peu d'exemples.
+- Travail sur un échantillon de 30 % des flux (SUBSAMPLE_FRAC=0.3), à cause de la RAM disponible : les chiffres du rapport portent sur cet échantillon.
 
 ## 8. Sources et références
 La bibliographie complète est dans le rapport (`report/`). Références principales :

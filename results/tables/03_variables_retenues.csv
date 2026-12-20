@@ -1,7 +1,7 @@
 variable
 Destination Port
 Flow Duration
-Total Fwd Packets
+Total Backward Packets
 Total Length of Fwd Packets
 Fwd Packet Length Max
 Fwd Packet Length Mean
@@ -10,14 +10,14 @@ Bwd Packet Length Min
 Flow Bytes/s
 Flow Packets/s
 Flow IAT Mean
+Flow IAT Std
 Fwd IAT Mean
-Fwd IAT Std
-Fwd Packets/s
+Bwd IAT Total
+Bwd IAT Std
+Bwd IAT Max
+Fwd Header Length
 Bwd Packets/s
 Packet Length Mean
 Packet Length Variance
-PSH Flag Count
 Init_Win_bytes_forward
 Init_Win_bytes_backward
-act_data_pkt_fwd
-min_seg_size_forward

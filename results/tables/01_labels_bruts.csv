@@ -1,16 +1,16 @@
 LabelRaw,flux,part_%
-BENIGN,2273097,80.3
-DoS Hulk,231073,8.163
-PortScan,158930,5.614
-DDoS,128027,4.523
-DoS GoldenEye,10293,0.364
-FTP-Patator,7938,0.28
-SSH-Patator,5897,0.208
-DoS slowloris,5796,0.205
-DoS Slowhttptest,5499,0.194
-Bot,1966,0.069
-Web Attack --- Brute Force,1507,0.053
-Web Attack --- XSS,652,0.023
-Infiltration,36,0.001
-Web Attack --- Sql Injection,21,0.001
-Heartbleed,11,0.0
+BENIGN,681988,80.307
+DoS Hulk,69364,8.168
+PortScan,47643,5.61
+DDoS,38462,4.529
+DoS GoldenEye,3047,0.359
+FTP-Patator,2371,0.279
+SSH-Patator,1791,0.211
+DoS slowloris,1670,0.197
+DoS Slowhttptest,1644,0.194
+Bot,564,0.066
+Web Attack --- Brute Force,459,0.054
+Web Attack --- XSS,202,0.024
+Infiltration,8,0.001
+Web Attack --- Sql Injection,7,0.001
+Heartbleed,4,0.0

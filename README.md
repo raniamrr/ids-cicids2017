@@ -6,12 +6,12 @@ Système de détection d'intrusions multi-classes (BENIGN, DoS/DDoS, PortScan, B
 entraîné sur CIC-IDS2017, avec une analyse critique centrée sur la **fuite de données**, le **déséquilibre**
 et le **taux de faux positifs**.
 
-## 1. Installation (Anaconda + Jupyter Notebook)
+## 1. Installation (Anaconda + JupyterLab)
 ```bash
 conda create -n ids python=3.11 -y
 conda activate ids
 pip install -r requirements.txt
-jupyter notebook
+jupyter lab
 ```
 Les notebooks sont dans `notebooks/` et s'ouvrent depuis l'interface Jupyter.
 
@@ -33,9 +33,10 @@ Les notebooks s'exécutent **dans l'ordre** (chacun lit la sortie du précédent
 | `04_models` | 4. ≥ 3 algorithmes + validation croisée | `models/*.joblib`, tableaux CV |
 | `05_evaluation` | 5. Évaluation orientée sécurité | métriques test, PR-AUC, FPR, temps |
 | `06_robustness_leakage` | 6. Analyse critique | tests anti-fuite, généralisation |
+| (rapport) | 7. Proposition de déploiement | section dédiée du rapport |
 
 
-Paramètres optionnels (à définir dans Anaconda Prompt **avant** `jupyter notebook`) :
+Paramètres optionnels (à définir dans Anaconda Prompt **avant** `JupyterLab`) :
 
 - Windows : `set SUBSAMPLE_FRAC=0.3`
 - Linux/Mac : `export SUBSAMPLE_FRAC=0.3`
@@ -49,13 +50,15 @@ Paramètres optionnels (à définir dans Anaconda Prompt **avant** `jupyter note
 | `IMBALANCE` | Stratégie : none / class_weight / undersample / smote | class_weight |
 | `N_ITER` | Nombre de combinaisons testées par RandomizedSearchCV | voir `src/config.py` |
 
+**Valeurs utilisées pour tous les résultats du rapport :** `SUBSAMPLE_FRAC=0.3`, `IMBALANCE=class_weight`, `RANDOM_STATE=42` (graine fixe). Le défaut de `SUBSAMPLE_FRAC` est 1.0 (données complètes), mais nous avons travaillé sur 30 % des flux (contrainte de RAM).
+
 
 
 ## 4. Choix méthodologiques (résumé)
 - Les groupes de flux strictement identiques mais portant des labels contradictoires sont retirés ; les doublons cohérents sont dédoublonnés avant le split. Split stratifié 80/20, `random_state=42`.
 - Une partie du train (20 %) est réservée à la calibration des seuils ; elle ne sert pas à ajuster les modèles. Le train d’ajustement seul est plafonné par classe ; le test conserve sa distribution réelle.
 - Prétraitement, sélection, SMOTE/sous-échantillonnage **dans un Pipeline** → ajustés sur le pli d'entraînement seul.
-- Modèles : Régression logistique, Arbre de décision, Random Forest, XGBoost (ou HistGradientBoosting).
+- Modèles : Régression logistique, Arbre de décision, Random Forest, XGBoost.
 - Métriques : précision, rappel, F1 (macro et par classe), PR-AUC one-vs-rest, FPR, MCC, ms/flux.
 - Le modèle est choisi à partir des résultats de validation croisée ; le seuil opérationnel est calibré sur la validation réservée ; le test final n’est utilisé que pour mesurer les performances. La réévaluation CV après recherche d’hyperparamètres sur le même `dev` est descriptive et potentiellement optimiste, pas une estimation indépendante.
 
@@ -64,27 +67,24 @@ Paramètres optionnels (à définir dans Anaconda Prompt **avant** `jupyter note
 src/        config, loading, preprocessing, models, evaluation, utils
 notebooks/  01..06 (.ipynb)
 results/    figures/ et tables/ (générés)
-report/     rapport final (PDF) et support de soutenance
+report/     rapport final (PDF)
+tools/      check_dataset.py (vérification des CSV)
 ```
 
 ## 6. Résultats
-*(à compléter après exécution : tableau final de `results/tables/05_comparaison_test.csv`, principaux chiffres.)*
+Les résultats détaillés (tableaux, courbes, analyse critique) sont dans le rapport (`report/`).
+Les tableaux bruts et les figures générés par les notebooks sont dans `results/tables/` et `results/figures/`.
 
 ## 7. Limites connues
 - CIC-IDS2017 : trafic de laboratoire sur 5 jours, attaques scriptées, erreurs d'étiquetage et défauts de
   CICFlowMeter documentés (Engelen et al. 2021 ; Lanvin et al. 2022).
 - Le split « chronologique » utilise l'ordre des lignes du CSV (approximation du temps).
-- Heartbleed (11 flux) et Infiltration (36 flux) retirés : trop peu d'exemples.
+- Heartbleed (11 flux) et Infiltration (36 flux) sur le dataset complet : retirés, trop peu d'exemples.
+- Travail sur un échantillon de 30 % des flux (SUBSAMPLE_FRAC=0.3) à cause de la RAM disponible ; les chiffres du rapport portent sur cet échantillon.
 
 ## 8. Sources et références
-- Sharafaldin, Lashkari, Ghorbani (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.* ICISSP.
-- Engelen, Rimmer, Joosen (2021). *Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study.* IEEE S&P Workshops.
-- Lanvin, Gimenez, Han, Majorczyk, Mé, Totel (2022). *Errors in the CICIDS2017 dataset and the significant differences in detection performances it makes.* CRiSIS.
-- Arp et al. (2022). *Dos and Don'ts of Machine Learning in Computer Security.* USENIX Security.
-- Sommer, Paxson (2010). *Outside the Closed World: On Using Machine Learning for Network Intrusion Detection.* IEEE S&P.
-- Chawla et al. (2002). *SMOTE.* JAIR. — Breiman (2001). *Random Forests.* — Chen, Guestrin (2016). *XGBoost.* KDD.
-- Saito, Rehmsmeier (2015). *The Precision-Recall Plot Is More Informative than the ROC Plot on Imbalanced Datasets.* PLOS ONE.
-- Pedregosa et al. (2011). *Scikit-learn.* JMLR. — Lemaître et al. (2017). *imbalanced-learn.* JMLR.
-*(Vérifier titres/années exacts avant de les citer dans le rapport.)*
-- Code : écrit par nous avec scikit-learn / imbalanced-learn / XGBoost ; aucun code tiers copié.
-  *(Si vous réutilisez un extrait externe, citez-le ici et en commentaire.)*
+La bibliographie complète est dans le rapport (`report/`). Références principales :
+- Sharafaldin, Lashkari, Ghorbani (2018), jeu de données CIC-IDS2017.
+- Engelen et al. (2021) et Lanvin et al. (2022), erreurs connues de CIC-IDS2017.
+
+Code et outils : le code (`src/`, `notebooks/`) a été réalisé avec l'aide de Claude IA, puis exécuté, relu, adapté et compris par nous. Bibliothèques : scikit-learn, imbalanced-learn, XGBoost, pandas, matplotlib, seaborn. 
